@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.0 (2026-11-29)
+- Added French (`fr-FR`), Spanish (`es-ES`), Dutch (`nl-NL`), Polish (`pl-PL`), Portuguese (`pt-PT`), and Czech (`cs-CZ`) language files for the component and frontend module.
+- Registered all new languages in the Joomla manifests and aligned package metadata for the 6.2.0 release.
+
 ## 6.1.31 (2026-11-28)
 - Fixed Joomla 6 compatibility by replacing the removed `JPATH_PLATFORM` guard with `_JEXEC` in the administrator component extension and site dispatcher entry points.
 

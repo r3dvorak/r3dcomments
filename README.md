@@ -4,7 +4,7 @@ R3D Comments is a privacy-friendly Joomla comments solution with a package that 
 - `com_r3dcomments` (component)
 - `mod_r3dcomments` (frontend module)
 
-Current release: `6.1.31`.
+Current release: `6.2.0`.
 
 ## Compatibility
 
@@ -18,6 +18,13 @@ Current release: `6.1.31`.
 - `en-GB`
 - `de-DE`
 - `el-GR`
+- `it-IT`
+- `fr-FR`
+- `es-ES`
+- `nl-NL`
+- `pl-PL`
+- `pt-PT`
+- `cs-CZ`
 
 ## Main Features
 

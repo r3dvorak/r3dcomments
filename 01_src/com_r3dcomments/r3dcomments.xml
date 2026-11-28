@@ -7,7 +7,7 @@
     <author>Richard Dvorak</author>
     <authorEmail>dev@r3d.de</authorEmail>
     <authorUrl>https://extensions.r3d.de</authorUrl>
-    <version>6.1.31</version>
+    <version>6.2.0</version>
     <description>R3D Comments is a simple Joomla 5 component for managing user comments using modern Joomla MVC architecture. Frontend users can submit comments and reply to existing comments — replies are limited to one level (no deep threaded trees).</description>
     <namespace path="src">Joomla\Component\R3dcomments</namespace>
 
@@ -43,6 +43,12 @@
 		<language tag="de-DE">language/de-DE/com_r3dcomments.ini</language>
 		<language tag="el-GR">language/el-GR/com_r3dcomments.ini</language>
         <language tag="it-IT">language/it-IT/com_r3dcomments.ini</language>
+        <language tag="fr-FR">language/fr-FR/com_r3dcomments.ini</language>
+        <language tag="es-ES">language/es-ES/com_r3dcomments.ini</language>
+        <language tag="nl-NL">language/nl-NL/com_r3dcomments.ini</language>
+        <language tag="pl-PL">language/pl-PL/com_r3dcomments.ini</language>
+        <language tag="pt-PT">language/pt-PT/com_r3dcomments.ini</language>
+        <language tag="cs-CZ">language/cs-CZ/com_r3dcomments.ini</language>
     </languages>
 
     <media destination="com_r3dcomments">
@@ -75,6 +81,18 @@
 			<language tag="el-GR">language/el-GR/com_r3dcomments.sys.ini</language>
             <language tag="it-IT">language/it-IT/com_r3dcomments.ini</language>
             <language tag="it-IT">language/it-IT/com_r3dcomments.sys.ini</language>
+            <language tag="fr-FR">language/fr-FR/com_r3dcomments.ini</language>
+            <language tag="fr-FR">language/fr-FR/com_r3dcomments.sys.ini</language>
+            <language tag="es-ES">language/es-ES/com_r3dcomments.ini</language>
+            <language tag="es-ES">language/es-ES/com_r3dcomments.sys.ini</language>
+            <language tag="nl-NL">language/nl-NL/com_r3dcomments.ini</language>
+            <language tag="nl-NL">language/nl-NL/com_r3dcomments.sys.ini</language>
+            <language tag="pl-PL">language/pl-PL/com_r3dcomments.ini</language>
+            <language tag="pl-PL">language/pl-PL/com_r3dcomments.sys.ini</language>
+            <language tag="pt-PT">language/pt-PT/com_r3dcomments.ini</language>
+            <language tag="pt-PT">language/pt-PT/com_r3dcomments.sys.ini</language>
+            <language tag="cs-CZ">language/cs-CZ/com_r3dcomments.ini</language>
+            <language tag="cs-CZ">language/cs-CZ/com_r3dcomments.sys.ini</language>
         </languages>
     </administration>
 

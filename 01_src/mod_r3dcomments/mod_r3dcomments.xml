@@ -2,7 +2,7 @@
 <extension type="module" client="site" method="upgrade">
     <name>mod_r3dcomments</name>
     <creationDate>2026-05-08</creationDate>
-    <version>6.1.31</version>
+    <version>6.2.0</version>
     <author>Richard Dvorak</author>
     <authorEmail>dev@r3d.de</authorEmail>
     <authorUrl>https://extensions.r3d.de</authorUrl>
@@ -25,6 +25,18 @@
         <language tag="el-GR">el-GR/el-GR.mod_r3dcomments.sys.ini</language>
         <language tag="it-IT">it-IT/it-IT.mod_r3dcomments.ini</language>
         <language tag="it-IT">it-IT/it-IT.mod_r3dcomments.sys.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.mod_r3dcomments.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.mod_r3dcomments.sys.ini</language>
+        <language tag="es-ES">es-ES/es-ES.mod_r3dcomments.ini</language>
+        <language tag="es-ES">es-ES/es-ES.mod_r3dcomments.sys.ini</language>
+        <language tag="nl-NL">nl-NL/nl-NL.mod_r3dcomments.ini</language>
+        <language tag="nl-NL">nl-NL/nl-NL.mod_r3dcomments.sys.ini</language>
+        <language tag="pl-PL">pl-PL/pl-PL.mod_r3dcomments.ini</language>
+        <language tag="pl-PL">pl-PL/pl-PL.mod_r3dcomments.sys.ini</language>
+        <language tag="pt-PT">pt-PT/pt-PT.mod_r3dcomments.ini</language>
+        <language tag="pt-PT">pt-PT/pt-PT.mod_r3dcomments.sys.ini</language>
+        <language tag="cs-CZ">cs-CZ/cs-CZ.mod_r3dcomments.ini</language>
+        <language tag="cs-CZ">cs-CZ/cs-CZ.mod_r3dcomments.sys.ini</language>
     </languages>
 
     <config>
