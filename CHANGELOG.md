@@ -2,6 +2,9 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.1.31 (2026-11-28)
+- Fixed Joomla 6 compatibility by replacing the removed `JPATH_PLATFORM` guard with `_JEXEC` in the administrator component extension and site dispatcher entry points.
+
 ## 6.1.30 (2026-11-17)
 - Ensured the frontend comment textarea fills the available form width in both UIkit and Standard / Neutral module render modes.
 - Added Italian translations for the component administrator/site language files and the comments module.
