@@ -12,6 +12,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\Component\R3dcomments\Site\Helper\MarkupHelper;
 
@@ -49,32 +50,32 @@ if ($saveOrder && !empty($this->items))
 
                 <!-- Status -->
                 <th>
-                    <?php echo HTMLHelper::_('grid.sort', 'Status', 'a.state', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_STATE'), 'a.state', $listDirn, $listOrder); ?>
                 </th>
 
-                <!-- Beitragstitel -->
+                <!-- Article title -->
                 <th>
-                    <?php echo HTMLHelper::_('grid.sort', 'Beitrag', 'article_title', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_ARTICLE'), 'article_title', $listDirn, $listOrder); ?>
                 </th>
 
-                <!-- Autorname -->
+                <!-- Author name -->
                 <th>
-                    <?php echo HTMLHelper::_('grid.sort', 'Autor', 'a.author_name', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_AUTHOR_NAME'), 'a.author_name', $listDirn, $listOrder); ?>
                 </th>
 
-                <!-- Erstellt -->
+                <!-- Created -->
                 <th>
-                    <?php echo HTMLHelper::_('grid.sort', 'Erstellt am', 'a.created', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_CREATED'), 'a.created', $listDirn, $listOrder); ?>
                 </th>
 
-                <!-- Kommentartext -->
+                <!-- Comment text -->
                 <th>
-                    <?php echo HTMLHelper::_('grid.sort', 'Kommentar', 'a.comment', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_COMMENT'), 'a.comment', $listDirn, $listOrder); ?>
                 </th>
 
                 <!-- ID -->
                 <th width="1%" class="nowrap">
-                    <?php echo HTMLHelper::_('grid.sort', 'ID', 'a.id', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('grid.sort', Text::_('COM_R3DCOMMENTS_HEADING_BACKEND_LIST_COMMENTS_ID'), 'a.id', $listDirn, $listOrder); ?>
                 </th>
             </tr>
         </thead>
