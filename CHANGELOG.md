@@ -3,7 +3,8 @@
 All notable changes to this package are documented in this file.
 
 ## 6.2.1 (2026-11-29)
-- Completed the component and module language coverage for all supported locales, including the frontend form, backend labels, import view, and help button strings.
+- Added complete language coverage for all ten supported locales: English (`en-GB`), German (`de-DE`), Greek (`el-GR`), Italian (`it-IT`), French (`fr-FR`), Spanish (`es-ES`), Dutch (`nl-NL`), Polish (`pl-PL`), Portuguese (`pt-PT`), and Czech (`cs-CZ`).
+- Corrected missing and untranslated frontend and backend strings, including form labels, list column headings, import view, help button, and administrator labels.
 - Localized the default moderation and subscription e-mail templates while preserving all replacement placeholders.
 - Disabled Joomla editor-xtd buttons below the frontend comment editor.
 

@@ -1,6 +1,8 @@
 # R3D Comments (`pkg_r3dcomments`)
 
-R3D Comments is a privacy-friendly Joomla comments solution with a package that installs:
+R3D Comments is a lightweight, fast, and Joomla 5/6-compatible commenting extension with two-level replies, quoting, frontend editing, moderation workflow, category scoping, guest safeguards, and YOOtheme/Cassiopeia support. It is ideal for privacy-friendly comments without external services and is available in English (en-GB), German (de-DE), Greek (el-GR), Italian (it-IT), French (fr-FR), Spanish (es-ES), Dutch (nl-NL), Polish (pl-PL), Portuguese (pt-PT), and Czech (cs-CZ).
+
+The package installs:
 - `com_r3dcomments` (component)
 - `mod_r3dcomments` (frontend module)
 

@@ -4,7 +4,7 @@
     "slug": "r3dcomments",
     "artifactBaseName": "pkg_r3dcomments",
     "vendor": "r3d",
-    "description": "Joomla extension suite for R3D Comments (component + module).",
+    "description": "A lightweight, fast, and Joomla 5/6-compatible commenting extension with two-level replies, quoting, frontend editing, moderation workflow, category scoping, guest safeguards, and YOOtheme/Cassiopeia support. Ideal for privacy-friendly comments without external services. Available in English (en-GB), German (de-DE), Greek (el-GR), Italian (it-IT), French (fr-FR), Spanish (es-ES), Dutch (nl-NL), Polish (pl-PL), Portuguese (pt-PT), and Czech (cs-CZ).",
     "updateServerUrl": "https://extensions.r3d.de/joomlaextensions/updates/pkg_r3dcomments.xml",
     "changelogUrl": "https://github.com/r3dvorak/r3dcomments/blob/main/CHANGELOG.md",
     "defaults": {

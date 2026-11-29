@@ -7,7 +7,7 @@
     <authorEmail>dev@r3d.de</authorEmail>
     <authorUrl>https://extensions.r3d.de</authorUrl>
     <license>GNU GPL v2 or later</license>
-    <description>R3D Comments frontend integration module for Joomla 6.</description>
+    <description>R3D Comments frontend integration module for Joomla 5 and 6. Available in English (en-GB), German (de-DE), Greek (el-GR), Italian (it-IT), French (fr-FR), Spanish (es-ES), Dutch (nl-NL), Polish (pl-PL), Portuguese (pt-PT), and Czech (cs-CZ).</description>
 
     <files>
         <filename module="mod_r3dcomments">mod_r3dcomments.php</filename>

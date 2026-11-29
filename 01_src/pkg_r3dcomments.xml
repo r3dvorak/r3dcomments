@@ -9,7 +9,7 @@
     <authorUrl>https://extensions.r3d.de</authorUrl>
     <copyright>Copyright (C) 2026 Richard Dvorak</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <description>R3D Comments package for Joomla 6.</description>
+    <description>R3D Comments package for Joomla 5 and 6. Available in English (en-GB), German (de-DE), Greek (el-GR), Italian (it-IT), French (fr-FR), Spanish (es-ES), Dutch (nl-NL), Polish (pl-PL), Portuguese (pt-PT), and Czech (cs-CZ).</description>
     <blockChildUninstall>false</blockChildUninstall>
 
     <files>
