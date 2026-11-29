@@ -22,8 +22,7 @@
 			required="true"
 			filter="safehtml"
 			readonly="false"
-			buttons="true"
-			hide="pagebreak,readmore"
+			buttons="false"
 		/>
 
 		<!-- Wird vom Controller überschrieben, aber wichtig für das Model -->

@@ -192,8 +192,18 @@ class CommentController extends FormController
                 $backendUrl = $baseUri . 'administrator/index.php?option=com_r3dcomments&task=comment.edit&id=' . $id;
 
                 // Betreff und Body aus der Konfiguration holen
-                $defaultSubject = 'New comment on {site_name}';
-                $defaultBody    = "A new comment has been posted on the website.\n\nAuthor: {author_name}\nE-Mail: {author_email}\nComment:\n{comment}\n\nActions:\nPublish: {publish_url}\nTrash: {trash_url}\n\nEdit in backend:\n{backend_url}";
+                $defaultSubject = Text::_('COM_R3DCOMMENTS_EMAIL_NEW_COMMENT_SUBJECT');
+                $defaultBody    = Text::_('COM_R3DCOMMENTS_EMAIL_NEW_COMMENT_BODY');
+
+                if ($defaultSubject === 'COM_R3DCOMMENTS_EMAIL_NEW_COMMENT_SUBJECT') {
+                    $defaultSubject = 'New comment on {site_name}';
+                }
+
+                if ($defaultBody === 'COM_R3DCOMMENTS_EMAIL_NEW_COMMENT_BODY') {
+                    $defaultBody = "A new comment has been posted on the website.\n\nAuthor: {author_name}\nE-Mail: {author_email}\nComment:\n{comment}\n\nActions:\nPublish: {publish_url}\nTrash: {trash_url}\n\nEdit in backend:\n{backend_url}";
+                }
+
+                $defaultBody = str_replace('\\n', "\n", $defaultBody);
 
                 $subjectTemplate = $componentParams->get('email_subject', $defaultSubject);
                 $bodyTemplate    = $componentParams->get('email_body', $defaultBody);
@@ -540,14 +550,24 @@ class CommentController extends FormController
             '/'
         );
 
-        $subject = 'Neuer Kommentar zum Beitrag';
-        $body = "Hallo {recipient_name},\n\n"
-              . "Ein neuer Kommentar wurde von '{author_name}' zum Beitrag, den Sie abonniert haben, hinzugefügt:\n\n"
-              . "--------------------------------------------------\n"
-              . "{comment}\n"
-              . "--------------------------------------------------\n\n"
-              . "Sie können den Beitrag hier ansehen:\n"
-              . "{article_url}";
+        $subject = Text::_('COM_R3DCOMMENTS_EMAIL_SUBSCRIPTION_SUBJECT');
+        $body    = Text::_('COM_R3DCOMMENTS_EMAIL_SUBSCRIPTION_BODY');
+
+        if ($subject === 'COM_R3DCOMMENTS_EMAIL_SUBSCRIPTION_SUBJECT') {
+            $subject = 'New comment on your subscribed article';
+        }
+
+        if ($body === 'COM_R3DCOMMENTS_EMAIL_SUBSCRIPTION_BODY') {
+            $body = "Hello {recipient_name},\n\n"
+                  . "A new comment by '{author_name}' was added to an article you subscribe to:\n\n"
+                  . "--------------------------------------------------\n"
+                  . "{comment}\n"
+                  . "--------------------------------------------------\n\n"
+                  . "You can view the article here:\n"
+                  . "{article_url}";
+        }
+
+        $body = str_replace('\\n', "\n", $body);
 
         foreach ($subscribers as $subscriber) {
             $replacements = [

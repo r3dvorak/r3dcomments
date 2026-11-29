@@ -631,7 +631,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                                             '280',
                                             '60',
                                             '12',
-                                            true,
+                                            false,
                                             'jform_comment',
                                             null,
                                             null,

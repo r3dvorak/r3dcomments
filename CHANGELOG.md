@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.1 (2026-11-29)
+- Completed the component and module language coverage for all supported locales, including the frontend form, backend labels, import view, and help button strings.
+- Localized the default moderation and subscription e-mail templates while preserving all replacement placeholders.
+- Disabled Joomla editor-xtd buttons below the frontend comment editor.
+
 ## 6.2.0 (2026-11-29)
 - Added French (`fr-FR`), Spanish (`es-ES`), Dutch (`nl-NL`), Polish (`pl-PL`), Portuguese (`pt-PT`), and Czech (`cs-CZ`) language files for the component and frontend module.
 - Registered all new languages in the Joomla manifests and aligned package metadata for the 6.2.0 release.
