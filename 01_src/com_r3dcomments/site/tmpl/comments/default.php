@@ -38,13 +38,6 @@ $captchaMode     = (string) $componentParams->get('guest_captcha_mode', 'off');
 $defaultCaptcha  = (string) Factory::getConfig()->get('captcha', '');
 $showGuestCaptcha = $user->guest && $captchaMode === 'always' && $defaultCaptcha !== '' && $defaultCaptcha !== '0';
 
-$isEnglish = str_starts_with(strtolower((string) Factory::getLanguage()->getTag()), 'en');
-$translateFallback = static function (string $key, string $de, string $en) use ($isEnglish): string {
-    $text = Text::_($key);
-
-    return $text !== $key ? $text : ($isEnglish ? $en : $de);
-};
-
 $items = [];
 $form = null;
 $subscriptionModel = null;
@@ -72,7 +65,7 @@ try {
     }
 } catch (\Throwable $e) {
     if ($app->isClient('administrator')) {
-        $app->enqueueMessage('R3D Comments component template error: ' . $e->getMessage(), 'error');
+        $app->enqueueMessage(Text::sprintf('COM_R3DCOMMENTS_COMPONENT_TEMPLATE_ERROR', $e->getMessage()), 'error');
     }
 
     return;
@@ -152,12 +145,12 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                             data-parent="<?php echo (int) $root->id; ?>"
                             data-quote-id="<?php echo (int) $root->id; ?>"
                             data-quote="<?php echo htmlspecialchars(MarkupHelper::renderPreviewText((string) ($root->raw_comment ?? $root->comment)), ENT_QUOTES, 'UTF-8'); ?>">
-                        ↳ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_REPLY', 'Antworten', 'Reply'), ENT_QUOTES, 'UTF-8'); ?>
+                        ↳ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_REPLY'), ENT_QUOTES, 'UTF-8'); ?>
                     </button>
                     <button type="button" class="r3d-reply-btn r3d-quote-btn"
                             data-parent="<?php echo (int) $root->id; ?>"
                             data-quote-id="<?php echo (int) $root->id; ?>">
-                        “ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_QUOTE', 'Zitat', 'Quote'), ENT_QUOTES, 'UTF-8'); ?>
+                        “ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_QUOTE'), ENT_QUOTES, 'UTF-8'); ?>
                     </button>
                 </div>
 
@@ -181,12 +174,12 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                                             data-parent="<?php echo (int) $root->id; ?>"
                                             data-quote-id="<?php echo (int) $child->id; ?>"
                                             data-quote="<?php echo htmlspecialchars(MarkupHelper::renderPreviewText((string) ($child->raw_comment ?? $child->comment)), ENT_QUOTES, 'UTF-8'); ?>">
-                                        ↳ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_REPLY', 'Antworten', 'Reply'), ENT_QUOTES, 'UTF-8'); ?>
+                                        ↳ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_REPLY'), ENT_QUOTES, 'UTF-8'); ?>
                                     </button>
                                     <button type="button" class="r3d-reply-btn r3d-quote-btn"
                                             data-parent="<?php echo (int) $root->id; ?>"
                                             data-quote-id="<?php echo (int) $child->id; ?>">
-                                        “ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_QUOTE', 'Zitat', 'Quote'), ENT_QUOTES, 'UTF-8'); ?>
+                                        “ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_QUOTE'), ENT_QUOTES, 'UTF-8'); ?>
                                     </button>
                                 </div>
                             </div>
@@ -206,7 +199,7 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
             <div id="r3d-reply-indicator" class="uk-alert-primary" style="display:none;">
                 <strong><?php echo Text::_('COM_R3DCOMMENTS_REPLY_TO_COMMENT'); ?></strong>
                 <div id="r3d-reply-preview" class="uk-margin-small-top"></div>
-                <a href="#" id="r3d-reply-cancel" class="uk-text-small"><?php echo Text::_('JCANCEL'); ?></a>
+                <a href="#" id="r3d-reply-cancel" class="uk-text-small"><?php echo Text::_('COM_R3DCOMMENTS_CANCEL'); ?></a>
             </div>
 
             <form action="<?php echo Uri::root(); ?>index.php?option=com_r3dcomments&task=comment.save&lang=<?php echo rawurlencode($langForPost); ?>"
@@ -217,14 +210,14 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                     } ?>
                     <div class="uk-margin">
                         <?php if ($field->fieldname === 'author_name') : ?>
-                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($translateFallback('JGLOBAL_NAME', 'Name', 'Name'), ENT_QUOTES, 'UTF-8'); ?></label>
+                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL'), ENT_QUOTES, 'UTF-8'); ?></label>
                             <?php echo $field->input; ?>
                         <?php elseif ($field->fieldname === 'author_email') : ?>
-                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($translateFallback('JGLOBAL_EMAIL', 'E-Mail-Adresse', 'Email address'), ENT_QUOTES, 'UTF-8'); ?></label>
+                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?></label>
                             <?php echo $field->input; ?>
                         <?php elseif ($field->fieldname === 'comment') : ?>
                             <label id="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>-lbl" for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required">
-                                <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL', 'Kommentar', 'Comment'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
+                                <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
                             </label>
                             <?php
                             $postedForm = (array) $app->input->get('jform', [], 'array');
@@ -236,7 +229,7 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                             } else {
                                 $editorName = (string) Factory::getConfig()->get('editor', 'jce');
                                 $editor = Editor::getInstance($editorName);
-                                echo $editor->display('jform[comment]', $commentValue, '100%', '280', '60', '12', true, 'jform_comment', null, null, ['readonly' => false]);
+                                 echo $editor->display('jform[comment]', $commentValue, '100%', '280', '60', '12', false, 'jform_comment', null, null, ['readonly' => false]);
                             }
                             ?>
                         <?php else : ?>

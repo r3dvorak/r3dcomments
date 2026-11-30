@@ -5,13 +5,13 @@
 		<field
 			name="author_name"
 			type="text"
-			label="JGLOBAL_NAME"
+			label="COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL"
 		/>
 
 		<field
 			name="author_email"
 			type="email"
-			label="JGLOBAL_EMAIL"
+			label="COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL"
 			validate="email"
 		/>
 

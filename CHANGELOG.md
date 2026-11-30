@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.2 (2026-11-30)
+- Completed the frontend translation cleanup for all ten supported locales, including guest name and e-mail labels, validation messages, preview controls, empty-preview state, reply, quote, subscription, save, and cancel labels.
+- Removed language-specific fallback detection and generic module language overrides so frontend output is resolved consistently through the extension language files.
+- Localized package install, database migration, import, module, and component template messages in the administrator and site language files.
+
 ## 6.2.1 (2026-11-29)
 - Added complete language coverage for all ten supported locales: English (`en-GB`), German (`de-DE`), Greek (`el-GR`), Italian (`it-IT`), French (`fr-FR`), Spanish (`es-ES`), Dutch (`nl-NL`), Polish (`pl-PL`), Portuguese (`pt-PT`), and Czech (`cs-CZ`).
 - Corrected missing and untranslated frontend and backend strings, including form labels, list column headings, import view, help button, and administrator labels.

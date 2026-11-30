@@ -34,13 +34,6 @@ $honeypotField   = trim((string) $componentParams->get('guest_honeypot_field', '
 $captchaMode     = (string) $componentParams->get('guest_captcha_mode', 'off');
 $defaultCaptcha  = (string) Factory::getConfig()->get('captcha', '');
 $showGuestCaptcha = $user->guest && $captchaMode === 'always' && $defaultCaptcha !== '' && $defaultCaptcha !== '0';
-$isEnglish = str_starts_with(strtolower((string) Factory::getLanguage()->getTag()), 'en');
-$translateFallback = static function (string $key, string $de, string $en) use ($isEnglish): string {
-    $text = Text::_($key);
-
-    return $text !== $key ? $text : ($isEnglish ? $en : $de);
-};
-
 try {
     /** @var \Joomla\Component\R3dcomments\Site\Extension\R3dcommentsComponent $component */
     $component  = $app->bootComponent('com_r3dcomments');
@@ -57,7 +50,7 @@ try {
     $form         = $commentModel->getForm();
 } catch (\Throwable $e) {
     if ($app->isClient('administrator')) {
-        $app->enqueueMessage('R3D Comments module error: ' . $e->getMessage(), 'error');
+        $app->enqueueMessage(Text::sprintf('COM_R3DCOMMENTS_MODULE_ERROR', $e->getMessage()), 'error');
     }
 
     return;
@@ -480,13 +473,13 @@ static $r3dcommentsInlineStylesPrinted = false;
                        data-parent="<?php echo (int) $root->id; ?>"
                        data-quote-id="<?php echo (int) $root->id; ?>"
                        data-quote="<?php echo htmlspecialchars(strip_tags($root->comment), ENT_QUOTES, 'UTF-8'); ?>">
-                        ↳ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_REPLY', 'Antworten', 'Reply'), ENT_QUOTES, 'UTF-8'); ?>
+                        ↳ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_REPLY'), ENT_QUOTES, 'UTF-8'); ?>
                     </button>
                     <button type="button"
                        class="r3d-reply-btn r3d-quote-btn"
                        data-parent="<?php echo (int) $root->id; ?>"
                        data-quote-id="<?php echo (int) $root->id; ?>">
-                        “ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_QUOTE', 'Zitat', 'Quote'), ENT_QUOTES, 'UTF-8'); ?>
+                        “ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_QUOTE'), ENT_QUOTES, 'UTF-8'); ?>
                     </button>
                 </div>
 
@@ -515,13 +508,13 @@ static $r3dcommentsInlineStylesPrinted = false;
                                        data-parent="<?php echo (int) $root->id; ?>"
                                        data-quote-id="<?php echo (int) $child->id; ?>"
                                        data-quote="<?php echo htmlspecialchars(strip_tags($child->comment), ENT_QUOTES, 'UTF-8'); ?>">
-                                        ↳ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_REPLY', 'Antworten', 'Reply'), ENT_QUOTES, 'UTF-8'); ?>
+                                        ↳ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_REPLY'), ENT_QUOTES, 'UTF-8'); ?>
                                     </button>
                                     <button type="button"
                                        class="r3d-reply-btn r3d-quote-btn"
                                        data-parent="<?php echo (int) $root->id; ?>"
                                        data-quote-id="<?php echo (int) $child->id; ?>">
-                                        “ <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_QUOTE', 'Zitat', 'Quote'), ENT_QUOTES, 'UTF-8'); ?>
+                                        “ <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_QUOTE'), ENT_QUOTES, 'UTF-8'); ?>
                                     </button>
                                 </div>
                             </article>
@@ -552,7 +545,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                 <strong><?php echo Text::_('COM_R3DCOMMENTS_REPLY_TO_COMMENT'); ?></strong>
                 <div id="r3d-reply-preview"></div>
                 <a href="#" id="r3d-reply-cancel">
-                    <?php echo Text::_('JCANCEL'); ?>
+                    <?php echo Text::_('COM_R3DCOMMENTS_CANCEL'); ?>
                 </a>
             </div>
 
@@ -569,7 +562,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                             <div class="control-group">
                                 <div class="control-label">
                                     <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>">
-                                        <?php echo htmlspecialchars($translateFallback('JGLOBAL_NAME', 'Name', 'Name'), ENT_QUOTES, 'UTF-8'); ?>
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL'), ENT_QUOTES, 'UTF-8'); ?>
                                     </label>
                                 </div>
                                 <div class="controls">
@@ -580,7 +573,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                             <div class="control-group">
                                 <div class="control-label">
                                     <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>">
-                                        <?php echo htmlspecialchars($translateFallback('JGLOBAL_EMAIL', 'E-Mail-Adresse', 'Email address'), ENT_QUOTES, 'UTF-8'); ?>
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?>
                                     </label>
                                 </div>
                                 <div class="controls">
@@ -593,7 +586,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                                     <label id="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>-lbl"
                                            for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>"
                                            class="required">
-                                        <?php echo htmlspecialchars($translateFallback('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL', 'Kommentar', 'Comment'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
                                     </label>
                                 </div>
                                 <div class="controls">
@@ -670,7 +663,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                     <?php echo Text::_('COM_R3DCOMMENTS_SUBMIT'); ?>
                 </button>
                 <button type="button" class="uk-button uk-margin-small-top r3d-preview-btn" id="r3d-preview-open">
-                    Preview
+                    <?php echo Text::_('COM_R3DCOMMENTS_PREVIEW'); ?>
                 </button>
 
                 <?php echo HTMLHelper::_('form.token'); ?>
@@ -680,10 +673,10 @@ static $r3dcommentsInlineStylesPrinted = false;
 
     <div id="r3d-preview-modal" class="r3d-preview-modal" aria-hidden="true">
         <div class="r3d-preview-dialog">
-            <h4>Comment preview</h4>
+            <h4><?php echo Text::_('COM_R3DCOMMENTS_COMMENT_PREVIEW'); ?></h4>
             <div id="r3d-preview-content"></div>
             <div class="uk-margin-top">
-                <button type="button" class="uk-button uk-button-default r3d-preview-close-btn" id="r3d-preview-close">Close</button>
+                <button type="button" class="uk-button uk-button-default r3d-preview-close-btn" id="r3d-preview-close"><?php echo Text::_('COM_R3DCOMMENTS_CLOSE'); ?></button>
             </div>
         </div>
     </div>
@@ -702,21 +695,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const parentField = document.getElementById('r3d-parent');
     const quoteIdField = document.getElementById('r3d-quote-id');
     const quoteTxtField = document.getElementById('r3d-quote-text');
-    const locale = (document.documentElement.lang || 'de').toLowerCase().startsWith('en')
-        ? {
-            reply: 'Reply',
-            quote: 'Quote',
-            commentLabel: 'Comment',
-            subscribe: 'Subscribe to article',
-            unsubscribe: 'Unsubscribe from article'
-        }
-        : {
-            reply: 'Antworten',
-            quote: 'Zitat',
-            commentLabel: 'Kommentar',
-            subscribe: 'Beitrag abonnieren',
-            unsubscribe: 'Beitrag nicht mehr abonnieren'
-        };
+    const locale = <?php echo json_encode([
+        'reply' => Text::_('COM_R3DCOMMENTS_REPLY'),
+        'quote' => Text::_('COM_R3DCOMMENTS_QUOTE'),
+        'commentLabel' => Text::_('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL'),
+        'subscribe' => Text::_('MOD_R3DCOMMENTS_SUBSCRIBE'),
+        'unsubscribe' => Text::_('MOD_R3DCOMMENTS_UNSUBSCRIBE'),
+        'noContent' => Text::_('COM_R3DCOMMENTS_NO_CONTENT'),
+        'guestNameEmailError' => Text::_('COM_R3DCOMMENTS_ERROR_GUEST_NAME_EMAIL_REQUIRED'),
+    ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     const isGuest = <?php echo $user->guest ? 'true' : 'false'; ?>;
     const toastMessages = [
         <?php echo json_encode(Text::_('COM_R3DCOMMENTS_DATA_FORM_INFORMATION_RECEIVED')); ?>,
@@ -727,23 +714,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const guestEmailInput = formEl ? formEl.querySelector('input[name="jform[author_email]"]') : null;
 
     document.querySelectorAll('.r3d-reply-btn').forEach((btn) => {
-        const text = btn.textContent.replace(/\s+/g, ' ').trim();
-
-        if (text.includes('COM_R3DCOMMENTS_REPLY')) {
-            btn.textContent = '↳ ' + locale.reply;
-        }
+        btn.textContent = '↳ ' + locale.reply;
     });
     document.querySelectorAll('.r3d-quote-btn').forEach((btn) => {
-        const text = btn.textContent.replace(/\s+/g, ' ').trim();
-
-        if (text.includes('COM_R3DCOMMENTS_QUOTE')) {
-            btn.textContent = '“ ' + locale.quote;
-        }
+        btn.textContent = '“ ' + locale.quote;
     });
 
     const commentLabel = document.querySelector('label[for=\"jform_comment\"]');
 
-    if (commentLabel && commentLabel.textContent.includes('COM_R3DCOMMENTS_COMMENT_COMMENT_LBL')) {
+    if (commentLabel) {
         const starMarkup = commentLabel.querySelector('.star')?.outerHTML || '';
         commentLabel.innerHTML = locale.commentLabel + starMarkup;
     }
@@ -751,21 +730,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const subscriptionLink = document.querySelector('.r3d-subscription-control a');
 
     if (subscriptionLink) {
-        const text = subscriptionLink.textContent.replace(/\s+/g, ' ').trim();
         const iconMarkup = subscriptionLink.querySelector('span')?.outerHTML || '';
-        const shouldLocalize =
-            text.includes('Beitrag abonnieren')
-            || text.includes('Beitrag nicht mehr abonnieren')
-            || text.includes('MOD_R3DCOMMENTS_SUBSCRIBE')
-            || text.includes('MOD_R3DCOMMENTS_UNSUBSCRIBE');
+        const localizedText = subscriptionLink.querySelector('.icon-remove')
+            ? locale.unsubscribe
+            : locale.subscribe;
 
-        if (shouldLocalize) {
-            const localizedText = subscriptionLink.querySelector('.icon-remove')
-                ? locale.unsubscribe
-                : locale.subscribe;
-
-            subscriptionLink.innerHTML = iconMarkup + ' ' + localizedText;
-        }
+        subscriptionLink.innerHTML = iconMarkup + ' ' + localizedText;
     }
 
     document.querySelectorAll('.r3d-reply-btn').forEach((btn) => {
@@ -1002,7 +972,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } else {
                 const empty = document.createElement('em');
-                empty.textContent = 'No content yet.';
+                empty.textContent = locale.noContent;
                 previewContent.appendChild(empty);
             }
 
@@ -1078,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (guestEmailInput) {
                     guestEmailInput.focus();
                 }
-                showInlineToast('Please enter a valid name and e-mail address before submitting.', 'danger');
+                showInlineToast(locale.guestNameEmailError, 'danger');
             }
         });
     }

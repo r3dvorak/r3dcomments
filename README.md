@@ -6,7 +6,7 @@ The package installs:
 - `com_r3dcomments` (component)
 - `mod_r3dcomments` (frontend module)
 
-Current release: `6.2.1`.
+Current release: `6.2.2`.
 
 ## Compatibility
 

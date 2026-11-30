@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     pkg_r3dcomments
- * @version     6.2.1
+ * @version     6.2.2
  * @date        2026-05-08
  * @author      Richard Dvorak, <dev@r3d.de> - https://extensions.r3d.de
  * @license     https://www.gnu.org/licenses/agpl-3.0.txt GNU Affero General Public License, version 3 or later
@@ -12,6 +12,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\Adapter\PackageAdapter;
 use Joomla\CMS\Installer\InstallerScript;
+use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 
 class R3dcommentsInstallerScript extends InstallerScript
@@ -43,10 +44,8 @@ class R3dcommentsInstallerScript extends InstallerScript
         $this->ensureIpHashColumn();
 
         // Optional: Success message
-        Factory::getApplication()->enqueueMessage(
-            'R3D Comments wurde erfolgreich installiert.',
-            'success'
-        );
+        Factory::getLanguage()->load('com_r3dcomments', JPATH_ADMINISTRATOR);
+        Factory::getApplication()->enqueueMessage(Text::_('COM_R3DCOMMENTS_INSTALL_SUCCESS'), 'success');
 
         return true;
     }
@@ -70,8 +69,9 @@ class R3dcommentsInstallerScript extends InstallerScript
             $db->setQuery($alter);
             $db->execute();
         } catch (\Throwable $e) {
+            Factory::getLanguage()->load('com_r3dcomments', JPATH_ADMINISTRATOR);
             Factory::getApplication()->enqueueMessage(
-                'R3D Comments DB migration warning: ' . $e->getMessage(),
+                Text::sprintf('COM_R3DCOMMENTS_DB_MIGRATION_WARNING', $e->getMessage()),
                 'warning'
             );
         }

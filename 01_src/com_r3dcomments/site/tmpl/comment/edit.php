@@ -46,11 +46,11 @@ $cancelUrl = Route::_('index.php?option=com_content&view=article&id=' . (int) $i
 
         <div class="uk-margin">
             <button type="submit" class="uk-button uk-button-primary uk-margin-small-right">
-                <?php echo Text::_('JSAVE'); ?>
+                <?php echo Text::_('COM_R3DCOMMENTS_SAVE'); ?>
             </button>
 
             <a href="<?php echo $cancelUrl; ?>" class="uk-button uk-button-default">
-                <?php echo Text::_('JCANCEL'); ?>
+                <?php echo Text::_('COM_R3DCOMMENTS_CANCEL'); ?>
             </a>
         </div>
 

@@ -13,6 +13,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 
 class ImportController extends BaseController
 {
@@ -28,7 +29,7 @@ class ImportController extends BaseController
 
         $log = $model->import($dryRun);
 
-        $app->enqueueMessage('Import abgeschlossen.', 'message');
+        $app->enqueueMessage(Text::_('COM_R3DCOMMENTS_IMPORT_SUCCESS'), 'message');
 
         $app->setUserState('com_r3dcomments.import.log', $log);
 
