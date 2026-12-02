@@ -160,7 +160,7 @@ class CommentModel extends FormModel
             $data['author_name']  = $authorName;
             $data['author_email'] = $authorEmail;
 
-            $data['state'] = 0;
+            $data['state'] = (bool) $this->getState('guest.auto_publish', false) ? 1 : 0;
         }
         else
         {

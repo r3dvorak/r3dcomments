@@ -98,6 +98,7 @@ class CommentController extends FormController
         // Get POSTed data
         $data = (array) $input->post->get('jform', [], 'array');
         $rawData = $data;
+        $autoPublishGuest = false;
 
         // Ensure we have context & item_id (from hidden fields / plugin)
         $context          = $data['context'] ?? $input->getString('context', 'com_content.article');
@@ -149,6 +150,7 @@ class CommentController extends FormController
             {
                 // Spam protection depends on raw POST fields such as captcha and honeypot.
                 $this->validateGuestSpamProtection($rawData);
+                $autoPublishGuest = $this->shouldAutoPublishGuest();
             }
             catch (RuntimeException $e)
             {
@@ -162,6 +164,8 @@ class CommentController extends FormController
         // Try to save using our model logic
         try
         {
+            $model->setState('guest.auto_publish', $autoPublishGuest);
+
             // Moderations-Token für die E-Mail-Links generieren
             $data['moderation_token'] = bin2hex(Crypt::genRandomBytes(20)); // 40-stelliger Token
 
@@ -241,7 +245,7 @@ class CommentController extends FormController
         }
 
         // Erfolgsmeldung
-        $message = $user->guest
+        $message = $user->guest && !$autoPublishGuest
             ? Text::_('COM_R3DCOMMENTS_DATA_FORM_INFORMATION_RECEIVED_PENDING')
             : Text::_('COM_R3DCOMMENTS_DATA_FORM_INFORMATION_RECEIVED');
 
@@ -399,6 +403,32 @@ class CommentController extends FormController
         $this->validateGuestCaptcha($data);
         $this->enforceGuestRateLimit();
         $this->enforceGuestRateLimitDay();
+    }
+
+    /**
+     * Direct guest publication requires the explicit option and both configured
+     * protections. This method is called only after the current submission has
+     * passed all guest spam checks.
+     */
+    protected function shouldAutoPublishGuest(): bool
+    {
+        $app    = $this->app ?? Factory::getApplication();
+        $params = $app->getParams('com_r3dcomments');
+
+        if ((int) $params->get('guest_auto_publish', 0) !== 1) {
+            return false;
+        }
+
+        $honeypotEnabled = (int) $params->get('guest_honeypot_enabled', 1) === 1;
+        $honeypotField   = trim((string) $params->get('guest_honeypot_field', 'website'));
+        $captchaMode     = (string) $params->get('guest_captcha_mode', 'off');
+        $defaultCaptcha  = (string) Factory::getConfig()->get('captcha', '');
+
+        return $honeypotEnabled
+            && $honeypotField !== ''
+            && $captchaMode === 'always'
+            && $defaultCaptcha !== ''
+            && $defaultCaptcha !== '0';
     }
 
     protected function validateGuestCaptcha(array $data): void
