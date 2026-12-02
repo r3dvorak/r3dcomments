@@ -6,12 +6,14 @@
 			name="author_name"
 			type="text"
 			label="COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL"
+			required="true"
 		/>
 
 		<field
 			name="author_email"
 			type="email"
 			label="COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL"
+			required="true"
 			validate="email"
 		/>
 

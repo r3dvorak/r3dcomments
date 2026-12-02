@@ -561,8 +561,8 @@ static $r3dcommentsInlineStylesPrinted = false;
                         <?php if ($field->fieldname === 'author_name') : ?>
                             <div class="control-group">
                                 <div class="control-label">
-                                    <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>">
-                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL'), ENT_QUOTES, 'UTF-8'); ?>
+                                    <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required">
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
                                     </label>
                                 </div>
                                 <div class="controls">
@@ -572,8 +572,8 @@ static $r3dcommentsInlineStylesPrinted = false;
                         <?php elseif ($field->fieldname === 'author_email') : ?>
                             <div class="control-group">
                                 <div class="control-label">
-                                    <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>">
-                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?>
+                                    <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required">
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span>
                                     </label>
                                 </div>
                                 <div class="controls">
