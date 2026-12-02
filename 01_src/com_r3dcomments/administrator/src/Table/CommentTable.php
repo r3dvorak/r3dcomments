@@ -45,9 +45,10 @@ class CommentTable extends Table
      */
     public function bind($data, $ignore = '')
     {
-		$input = Factory::getApplication()->input;
+		$app = Factory::getApplication();
+		$input = $app->input;
 		$task = $input->getString('task', '');
-		$user = Factory::getApplication()->getIdentity();
+		$user = $app->getIdentity();
 
 		// Restrict this administrator-side safety default to backend saves.
 		// Frontend guest submissions have already passed the component's spam
