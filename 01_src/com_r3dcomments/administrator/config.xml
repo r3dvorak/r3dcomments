@@ -142,7 +142,7 @@ Edit in backend:
             label="COM_R3DCOMMENTS_CONFIG_GUEST_AUTO_PUBLISH_LABEL"
             description="COM_R3DCOMMENTS_CONFIG_GUEST_AUTO_PUBLISH_DESC"
             value="1"
-            default="0"
+            checked="0"
         />
     </fieldset>
 </config>

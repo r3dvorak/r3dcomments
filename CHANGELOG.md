@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.4 (2026-12-02)
+- Fixed persistence of the protected guest auto-publish checkbox in Joomla component configuration.
+- Improved CAPTCHA response extraction for Joomla and reCAPTCHA-compatible field names without weakening validation.
+
 ## 6.2.3 (2026-12-02)
 - Added optional automatic publication for guest comments after successful Joomla CAPTCHA and honeypot checks; the new backend option is disabled by default.
 - Aligned the frontend submit and preview buttons across the supported layouts.

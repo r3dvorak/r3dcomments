@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     com_r3dcomments
- * @version     5.1.1
+ * @version     6.2.4
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  * @author      Richard Dvořák, <dev@r3d.de> - https://r3d.de
@@ -463,13 +463,26 @@ class CommentController extends FormController
     {
         $candidates = [
             $data['captcha'] ?? null,
+            $data['g-recaptcha-response'] ?? null,
+            $data['g_recaptcha_response'] ?? null,
+            $data['captcha-response'] ?? null,
+            $data['captcha_response'] ?? null,
             $data['altcha'] ?? null,
         ];
 
         if (is_object($input) && method_exists($input, 'get'))
         {
-            $candidates[] = $input->post->getString('captcha', '');
-            $candidates[] = $input->post->getString('altcha', '');
+            foreach ([
+                'captcha',
+                'g-recaptcha-response',
+                'g_recaptcha_response',
+                'captcha-response',
+                'captcha_response',
+                'altcha',
+            ] as $fieldName)
+            {
+                $candidates[] = $input->post->getString($fieldName, '');
+            }
         }
 
         foreach ($candidates as $candidate)
