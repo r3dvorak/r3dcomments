@@ -49,7 +49,10 @@ class CommentTable extends Table
 		$task = $input->getString('task', '');
 		$user = Factory::getApplication()->getIdentity();
 
-        if(($task == 'save' || $task == 'apply') && (!$user->authorise('core.edit.state','com_r3dcomments') && !isset($data['id']))) {
+		// Restrict this administrator-side safety default to backend saves.
+		// Frontend guest submissions have already passed the component's spam
+		// checks and may be explicitly auto-published by the site controller.
+		if($app->isClient('administrator') && ($task == 'save' || $task == 'apply') && (!$user->authorise('core.edit.state','com_r3dcomments') && !isset($data['id']))) {
             $data['state'] = 0;
         }
 
