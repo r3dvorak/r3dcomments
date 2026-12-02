@@ -2,6 +2,9 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.5 (2026-12-02)
+- Added extraction of hCaptcha, Cloudflare Turnstile, and Joomla Proof-of-Work response fields before invoking the selected Joomla CAPTCHA provider.
+
 ## 6.2.4 (2026-12-02)
 - Fixed persistence of the protected guest auto-publish checkbox in Joomla component configuration.
 - Improved CAPTCHA response extraction for Joomla and reCAPTCHA-compatible field names without weakening validation.

@@ -1,6 +1,6 @@
 <?php
 /**
- * @version     6.2.4
+ * @version     6.2.5
  * @package     com_r3dcomments
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt

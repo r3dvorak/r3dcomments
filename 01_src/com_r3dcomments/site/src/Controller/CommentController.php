@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     com_r3dcomments
- * @version     6.2.4
+ * @version     6.2.5
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  * @author      Richard Dvořák, <dev@r3d.de> - https://r3d.de
@@ -465,6 +465,10 @@ class CommentController extends FormController
             $data['captcha'] ?? null,
             $data['g-recaptcha-response'] ?? null,
             $data['g_recaptcha_response'] ?? null,
+            $data['h-captcha-response'] ?? null,
+            $data['hcaptcha-response'] ?? null,
+            $data['cf-turnstile-response'] ?? null,
+            $data['powcaptcha'] ?? null,
             $data['captcha-response'] ?? null,
             $data['captcha_response'] ?? null,
             $data['altcha'] ?? null,
@@ -476,6 +480,10 @@ class CommentController extends FormController
                 'captcha',
                 'g-recaptcha-response',
                 'g_recaptcha_response',
+                'h-captcha-response',
+                'hcaptcha-response',
+                'cf-turnstile-response',
+                'powcaptcha',
                 'captcha-response',
                 'captcha_response',
                 'altcha',
