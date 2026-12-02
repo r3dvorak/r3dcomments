@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.3 (2026-12-02)
+- Added optional automatic publication for guest comments after successful Joomla CAPTCHA and honeypot checks; the new backend option is disabled by default.
+- Aligned the frontend submit and preview buttons across the supported layouts.
+
 ## 6.2.2 (2026-11-30)
 - Completed the frontend translation cleanup for all ten supported locales, including guest name and e-mail labels, validation messages, preview controls, empty-preview state, reply, quote, subscription, save, and cancel labels.
 - Removed language-specific fallback detection and generic module language overrides so frontend output is resolved consistently through the extension language files.
