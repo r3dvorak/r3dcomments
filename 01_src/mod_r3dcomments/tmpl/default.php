@@ -15,7 +15,6 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
-use Joomla\CMS\Captcha\Captcha;
 
 // Layout-Daten vom Helper (item_id + context)
 $context = $displayData['context'] ?? 'com_content.article';
@@ -33,9 +32,6 @@ $langForPost = $requestLang !== '' ? $requestLang : strtolower(substr((string) F
 $componentParams = $app->getParams('com_r3dcomments');
 $honeypotEnabled = (int) $componentParams->get('guest_honeypot_enabled', 1) === 1;
 $honeypotField   = trim((string) $componentParams->get('guest_honeypot_field', 'website'));
-$captchaMode     = (string) $componentParams->get('guest_captcha_mode', 'off');
-$defaultCaptcha  = (string) Factory::getConfig()->get('captcha', '');
-$showGuestCaptcha = $user->guest && $captchaMode === 'always' && $defaultCaptcha !== '' && $defaultCaptcha !== '0';
 try {
     // Komponente booten und MVC-Factory holen
     /** @var \Joomla\Component\R3dcomments\Site\Extension\R3dcommentsComponent $component */
@@ -664,14 +660,6 @@ static $r3dcommentsInlineStylesPrinted = false;
                                value=""
                                autocomplete="off"
                                tabindex="-1">
-                    </div>
-                <?php endif; ?>
-                <?php if ($showGuestCaptcha) : ?>
-                    <div class="uk-margin">
-                        <?php
-                        $captcha = Captcha::getInstance($defaultCaptcha, ['namespace' => 'plg_captcha_' . $defaultCaptcha]);
-                        echo $captcha ? $captcha->display('captcha', 'jform[captcha]', 'required') : '';
-                        ?>
                     </div>
                 <?php endif; ?>
                 <!-- FIX: angemeldete User direkt veröffentlichen -->

@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.2.6 (2026-12-03)
+- Switched frontend CAPTCHA handling to Joomla's standard `type="captcha"` field so the globally selected provider is rendered and validated correctly, including invisible reCAPTCHA v3 and reCAPTCHA v2 providers.
+- Removed provider-specific CAPTCHA response parsing and manual CAPTCHA rendering from the component and module templates.
+- Added the CAPTCHA field label to all supported site languages.
+
 ## 6.2.5 (2026-12-02)
 - Added extraction of hCaptcha, Cloudflare Turnstile, and Joomla Proof-of-Work response fields before invoking the selected Joomla CAPTCHA provider.
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     com_r3dcomments
- * @version     6.2.5
+ * @version     6.2.6
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  * @author      Richard Dvořák, <dev@r3d.de> - https://r3d.de
@@ -18,7 +18,6 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Crypt\Crypt;
-use Joomla\CMS\Captcha\Captcha;
 use Joomla\CMS\User\UserFactoryInterface;
 use RuntimeException;
 use DateInterval;
@@ -400,7 +399,6 @@ class CommentController extends FormController
             }
         }
 
-        $this->validateGuestCaptcha($data);
         $this->enforceGuestRateLimit();
         $this->enforceGuestRateLimitDay();
     }
@@ -429,84 +427,6 @@ class CommentController extends FormController
             && $captchaMode === 'always'
             && $defaultCaptcha !== ''
             && $defaultCaptcha !== '0';
-    }
-
-    protected function validateGuestCaptcha(array $data): void
-    {
-        $app    = $this->app ?? Factory::getApplication();
-        $params = $app->getParams('com_r3dcomments');
-
-        $captchaMode = (string) $params->get('guest_captcha_mode', 'off');
-
-        if ($captchaMode !== 'always')
-        {
-            return;
-        }
-
-        $defaultCaptcha = (string) Factory::getConfig()->get('captcha', '');
-
-        if ($defaultCaptcha === '' || $defaultCaptcha === '0')
-        {
-            return;
-        }
-
-        $captcha = Captcha::getInstance($defaultCaptcha, ['namespace' => 'plg_captcha_' . $defaultCaptcha]);
-        $captchaResponse = $this->extractCaptchaResponse($data, $app->getInput());
-
-        if (!$captcha || !$captcha->checkAnswer($captchaResponse))
-        {
-            throw new RuntimeException(Text::_('COM_R3DCOMMENTS_ERROR_INVALID_CAPTCHA'), 400);
-        }
-    }
-
-    protected function extractCaptchaResponse(array $data, $input): ?string
-    {
-        $candidates = [
-            $data['captcha'] ?? null,
-            $data['g-recaptcha-response'] ?? null,
-            $data['g_recaptcha_response'] ?? null,
-            $data['h-captcha-response'] ?? null,
-            $data['hcaptcha-response'] ?? null,
-            $data['cf-turnstile-response'] ?? null,
-            $data['powcaptcha'] ?? null,
-            $data['captcha-response'] ?? null,
-            $data['captcha_response'] ?? null,
-            $data['altcha'] ?? null,
-        ];
-
-        if (is_object($input) && method_exists($input, 'get'))
-        {
-            foreach ([
-                'captcha',
-                'g-recaptcha-response',
-                'g_recaptcha_response',
-                'h-captcha-response',
-                'hcaptcha-response',
-                'cf-turnstile-response',
-                'powcaptcha',
-                'captcha-response',
-                'captcha_response',
-                'altcha',
-            ] as $fieldName)
-            {
-                $candidates[] = $input->post->getString($fieldName, '');
-            }
-        }
-
-        foreach ($candidates as $candidate)
-        {
-            if (is_string($candidate))
-            {
-                $candidate = trim($candidate);
-
-                if ($candidate !== '')
-                {
-                    return $candidate;
-                }
-            }
-        }
-
-        return null;
     }
 
     protected function countLinks(string $comment): int

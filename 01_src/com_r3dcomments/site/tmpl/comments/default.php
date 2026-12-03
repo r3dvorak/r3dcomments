@@ -9,7 +9,6 @@
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Captcha\Captcha;
 use Joomla\CMS\Editor\Editor;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -34,9 +33,6 @@ $langForPost = $requestLang !== '' ? $requestLang : strtolower(substr((string) F
 $componentParams = $app->getParams('com_r3dcomments');
 $honeypotEnabled = (int) $componentParams->get('guest_honeypot_enabled', 1) === 1;
 $honeypotField   = trim((string) $componentParams->get('guest_honeypot_field', 'website'));
-$captchaMode     = (string) $componentParams->get('guest_captcha_mode', 'off');
-$defaultCaptcha  = (string) Factory::getConfig()->get('captcha', '');
-$showGuestCaptcha = $user->guest && $captchaMode === 'always' && $defaultCaptcha !== '' && $defaultCaptcha !== '0';
 
 $items = [];
 $form = null;
@@ -252,15 +248,6 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                         <input type="text" id="jform_<?php echo htmlspecialchars($honeypotField, ENT_QUOTES, 'UTF-8'); ?>"
                                name="jform[<?php echo htmlspecialchars($honeypotField, ENT_QUOTES, 'UTF-8'); ?>]"
                                value="" autocomplete="off" tabindex="-1">
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($showGuestCaptcha) : ?>
-                    <div class="uk-margin">
-                        <?php
-                        $captcha = Captcha::getInstance($defaultCaptcha, ['namespace' => 'plg_captcha_' . $defaultCaptcha]);
-                        echo $captcha ? $captcha->display('captcha', 'jform[captcha]', 'required') : '';
-                        ?>
                     </div>
                 <?php endif; ?>
 

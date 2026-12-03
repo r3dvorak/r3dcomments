@@ -27,6 +27,14 @@
 			buttons="false"
 		/>
 
+		<!-- Let Joomla's selected CAPTCHA provider render and validate itself. -->
+		<field
+			name="captcha"
+			type="captcha"
+			label="COM_R3DCOMMENTS_FIELD_CAPTCHA_LABEL"
+			validate="captcha"
+		/>
+
 		<!-- Wird vom Controller überschrieben, aber wichtig für das Model -->
 		<field
 			name="state"

@@ -1,6 +1,6 @@
 <?php
 /**
- * @version     6.2.5
+ * @version     6.2.6
  * @package     com_r3dcomments
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -79,6 +79,25 @@ class CommentModel extends FormModel
             'comment_site',
             ['control' => 'jform', 'load_data' => $loadData]
         );
+
+        if ($form) {
+            $app             = Factory::getApplication();
+            $user            = $app->getIdentity();
+            $params          = $app->getParams('com_r3dcomments');
+            $captchaMode     = (string) $params->get('guest_captcha_mode', 'off');
+            $selectedCaptcha = (string) Factory::getConfig()->get('captcha', '');
+
+            // Let the selected Joomla provider render and validate itself.
+            // This also supports invisible providers such as reCAPTCHA v3.
+            $useCaptcha = $user->guest
+                && $captchaMode === 'always'
+                && $selectedCaptcha !== ''
+                && $selectedCaptcha !== '0';
+
+            if (!$useCaptcha) {
+                $form->removeField('captcha', 'frontend');
+            }
+        }
 
         return $form ?: false;
     }
