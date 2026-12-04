@@ -2,7 +2,7 @@
 <extension type="module" client="site" method="upgrade">
     <name>MOD_R3DCOMMENTS_LATEST</name>
     <creationDate>2026-12-04</creationDate>
-    <version>6.3.1</version>
+    <version>6.3.2</version>
     <author>Richard Dvorak</author>
     <authorEmail>dev@r3d.de</authorEmail>
     <authorUrl>https://extensions.r3d.de</authorUrl>
@@ -51,13 +51,13 @@
                     <option value="modified">MOD_R3DCOMMENTS_LATEST_ORDERING_MODIFIED</option>
                     <option value="random">MOD_R3DCOMMENTS_LATEST_ORDERING_RANDOM</option>
                 </field>
-                <field name="include_replies" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_REPLIES_LABEL" description="MOD_R3DCOMMENTS_LATEST_REPLIES_DESC">
+                <field name="include_replies" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_REPLIES_LABEL" description="MOD_R3DCOMMENTS_LATEST_REPLIES_DESC">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
             </fieldset>
             <fieldset name="display" label="MOD_R3DCOMMENTS_LATEST_FIELDSET_DISPLAY">
-                <field name="show_article" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_ARTICLE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_article" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_SHOW_ARTICLE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
                 <field name="title_tag" type="list" default="h3" filter="cmd" label="MOD_R3DCOMMENTS_LATEST_TITLE_SIZE_LABEL" description="MOD_R3DCOMMENTS_LATEST_TITLE_SIZE_DESC">
                     <option value="h1">H1</option>
                     <option value="h2">H2</option>
@@ -66,12 +66,20 @@
                     <option value="h5">H5</option>
                     <option value="h6">H6</option>
                 </field>
-                <field name="show_author" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_AUTHOR_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
-                <field name="show_date" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_DATE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
-                <field name="show_excerpt" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_EXCERPT_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
-                <field name="show_divider" type="radio" default="0" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_DIVIDER_LABEL" description="MOD_R3DCOMMENTS_LATEST_DIVIDER_DESC"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_author" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_SHOW_AUTHOR_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_date" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_SHOW_DATE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_excerpt" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_SHOW_EXCERPT_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_divider" type="radio" default="0" filter="integer" label="MOD_R3DCOMMENTS_LATEST_DIVIDER_LABEL" description="MOD_R3DCOMMENTS_LATEST_DIVIDER_DESC"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="display_order" type="list" default="comment_title_author_date" filter="cmd" label="MOD_R3DCOMMENTS_LATEST_DISPLAY_ORDER_LABEL" description="MOD_R3DCOMMENTS_LATEST_DISPLAY_ORDER_DESC">
+                    <option value="comment_title_author_date">MOD_R3DCOMMENTS_LATEST_ORDER_COMMENT_TITLE_AUTHOR_DATE</option>
+                    <option value="title_author_date_comment">MOD_R3DCOMMENTS_LATEST_ORDER_TITLE_AUTHOR_DATE_COMMENT</option>
+                    <option value="date_title_author_comment">MOD_R3DCOMMENTS_LATEST_ORDER_DATE_TITLE_AUTHOR_COMMENT</option>
+                    <option value="author_title_date_comment">MOD_R3DCOMMENTS_LATEST_ORDER_AUTHOR_TITLE_DATE_COMMENT</option>
+                    <option value="title_comment_author_date">MOD_R3DCOMMENTS_LATEST_ORDER_TITLE_COMMENT_AUTHOR_DATE</option>
+                    <option value="author_date_title_comment">MOD_R3DCOMMENTS_LATEST_ORDER_AUTHOR_DATE_TITLE_COMMENT</option>
+                </field>
                 <field name="excerpt_length" type="number" default="160" min="0" max="1000" filter="integer" validate="number" label="MOD_R3DCOMMENTS_LATEST_EXCERPT_LENGTH_LABEL" description="MOD_R3DCOMMENTS_LATEST_EXCERPT_LENGTH_DESC" />
-                <field name="link_article" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_LINK_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="link_article" type="radio" default="1" filter="integer" label="MOD_R3DCOMMENTS_LATEST_LINK_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
                 <field name="date_format" type="text" default="DATE_FORMAT_LC3" filter="string" label="MOD_R3DCOMMENTS_LATEST_DATE_FORMAT_LABEL" description="MOD_R3DCOMMENTS_LATEST_DATE_FORMAT_DESC" />
             </fieldset>
             <fieldset name="advanced" label="JGLOBAL_FIELDSET_ADVANCED">

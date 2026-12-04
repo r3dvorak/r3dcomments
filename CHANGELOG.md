@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.3.2 (2026-12-04)
+- Fixed latest-comments Yes/No options so a saved `No` value remains selected in the Joomla backend.
+- Added configurable display-order presets for comment, title, author, and date blocks.
+
 ## 6.3.1 (2026-12-04)
 - Styled the guest e-mail privacy note as small italic text beside the e-mail label.
 - Added an optional divider between latest comments.

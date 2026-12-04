@@ -1,13 +1,12 @@
 <?php
 /**
  * @package     mod_r3dcomments_latest
- * @version     6.3.1
+ * @version     6.3.2
  */
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Language\Text;
 
 $showAuthor  = (bool) $params->get('show_author', 1);
 $showDate    = (bool) $params->get('show_date', 1);
@@ -20,6 +19,17 @@ $titleTag    = in_array($titleTag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true) ?
 $excerptMax  = (int) $params->get('excerpt_length', 160);
 $excerptMax  = $excerptMax > 0 ? min($excerptMax, 1000) : 1000;
 $dateFormat  = (string) $params->get('date_format', 'DATE_FORMAT_LC3');
+
+$displayOrders = [
+    'comment_title_author_date' => ['comment', 'title', 'author', 'date'],
+    'title_author_date_comment' => ['title', 'author', 'date', 'comment'],
+    'date_title_author_comment' => ['date', 'title', 'author', 'comment'],
+    'author_title_date_comment' => ['author', 'title', 'date', 'comment'],
+    'title_comment_author_date' => ['title', 'comment', 'author', 'date'],
+    'author_date_title_comment' => ['author', 'date', 'title', 'comment'],
+];
+$displayOrderKey = (string) $params->get('display_order', 'comment_title_author_date');
+$displayOrder    = $displayOrders[$displayOrderKey] ?? $displayOrders['comment_title_author_date'];
 ?>
 <ul class="mod-r3dcomments-latest list-unstyled">
     <?php foreach ($items as $index => $item) : ?>
@@ -28,40 +38,42 @@ $dateFormat  = (string) $params->get('date_format', 'DATE_FORMAT_LC3');
         if ($excerptMax > 0 && mb_strlen($excerpt) > $excerptMax) {
             $excerpt = rtrim(mb_substr($excerpt, 0, $excerptMax)) . '…';
         }
+
         $articleTitle = (string) $item->article_title;
+        $articleUrl   = htmlspecialchars($item->article_url, ENT_QUOTES, 'UTF-8');
+        $commentText  = htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8');
+        $titleText    = htmlspecialchars($articleTitle, ENT_QUOTES, 'UTF-8');
+        $authorText   = htmlspecialchars((string) $item->author, ENT_QUOTES, 'UTF-8');
+        $dateText     = HTMLHelper::_('date', $item->created, $dateFormat);
+
+        $parts = [
+            'comment' => $showExcerpt && $excerpt !== ''
+                ? ($linkArticle
+                    ? '<a class="mod-r3dcomments-latest__comment" href="' . $articleUrl . '">' . $commentText . '</a>'
+                    : '<span class="mod-r3dcomments-latest__comment">' . $commentText . '</span>')
+                : '',
+            'title' => $showArticle && $articleTitle !== ''
+                ? '<' . $titleTag . ' class="mod-r3dcomments-latest__article">'
+                    . ($linkArticle
+                        ? '<a href="' . $articleUrl . '">' . $titleText . '</a>'
+                        : $titleText)
+                    . '</' . $titleTag . '>'
+                : '',
+            'author' => $showAuthor
+                ? '<small class="mod-r3dcomments-latest__author">' . $authorText . '</small>'
+                : '',
+            'date' => $showDate
+                ? '<small class="mod-r3dcomments-latest__date"><time datetime="'
+                    . htmlspecialchars((string) $item->created, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($dateText, ENT_QUOTES, 'UTF-8') . '</time></small>'
+                : '',
+        ];
         ?>
         <li class="mod-r3dcomments-latest__item mb-3">
-            <?php if ($showExcerpt && $linkArticle) : ?>
-                <a class="mod-r3dcomments-latest__comment" href="<?php echo htmlspecialchars($item->article_url, ENT_QUOTES, 'UTF-8'); ?>">
-                    <?php echo htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8'); ?>
-                </a>
-            <?php elseif ($showExcerpt) : ?>
-                <span class="mod-r3dcomments-latest__comment"><?php echo htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8'); ?></span>
-            <?php endif; ?>
-
-            <?php if ($showArticle && $articleTitle) : ?>
-                <<?php echo $titleTag; ?> class="mod-r3dcomments-latest__article">
-                    <?php if ($linkArticle) : ?>
-                        <a href="<?php echo htmlspecialchars($item->article_url, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($articleTitle, ENT_QUOTES, 'UTF-8'); ?></a>
-                    <?php else : ?>
-                        <?php echo htmlspecialchars($articleTitle, ENT_QUOTES, 'UTF-8'); ?>
-                    <?php endif; ?>
-                </<?php echo $titleTag; ?>>
-            <?php endif; ?>
-
-            <?php if ($showAuthor || $showDate) : ?>
-                <small class="mod-r3dcomments-latest__meta">
-                    <?php if ($showAuthor) : ?>
-                        <span class="mod-r3dcomments-latest__author"><?php echo htmlspecialchars($item->author, ENT_QUOTES, 'UTF-8'); ?></span>
-                    <?php endif; ?>
-                    <?php if ($showAuthor && $showDate) : ?> · <?php endif; ?>
-                    <?php if ($showDate) : ?>
-                        <time datetime="<?php echo htmlspecialchars((string) $item->created, ENT_QUOTES, 'UTF-8'); ?>">
-                            <?php echo HTMLHelper::_('date', $item->created, $dateFormat); ?>
-                        </time>
-                    <?php endif; ?>
-                </small>
-            <?php endif; ?>
+            <?php foreach ($displayOrder as $part) : ?>
+                <?php if ($parts[$part] !== '') : ?>
+                    <?php echo $parts[$part]; ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
         </li>
         <?php if ($showDivider && $index < count($items) - 1) : ?>
             <li class="mod-r3dcomments-latest__divider" aria-hidden="true"><hr></li>
