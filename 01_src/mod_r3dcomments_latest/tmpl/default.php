@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     mod_r3dcomments_latest
- * @version     6.3.2
+ * @version     6.3.3
  */
 
 defined('_JEXEC') or die;
@@ -28,8 +28,8 @@ $displayOrders = [
     'title_comment_author_date' => ['title', 'comment', 'author', 'date'],
     'author_date_title_comment' => ['author', 'date', 'title', 'comment'],
 ];
-$displayOrderKey = (string) $params->get('display_order', 'comment_title_author_date');
-$displayOrder    = $displayOrders[$displayOrderKey] ?? $displayOrders['comment_title_author_date'];
+$displayOrderKey = (string) $params->get('display_order', 'date_title_author_comment');
+$displayOrder    = $displayOrders[$displayOrderKey] ?? $displayOrders['date_title_author_comment'];
 ?>
 <ul class="mod-r3dcomments-latest list-unstyled">
     <?php foreach ($items as $index => $item) : ?>

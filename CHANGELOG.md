@@ -2,6 +2,9 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.3.3 (2026-12-04)
+- Changed the default latest-comments display order to date, title, author, comment.
+
 ## 6.3.2 (2026-12-04)
 - Fixed latest-comments Yes/No options so a saved `No` value remains selected in the Joomla backend.
 - Added configurable display-order presets for comment, title, author, and date blocks.
