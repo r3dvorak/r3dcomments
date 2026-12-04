@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     com_r3dcomments
- * @version     6.2.6
+ * @version     6.3.0
  * @copyright   Copyright (C) 2025. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  * @author      Richard Dvořák, <dev@r3d.de> - https://r3d.de

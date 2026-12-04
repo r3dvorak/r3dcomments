@@ -5,8 +5,9 @@ R3D Comments is a lightweight, fast, and Joomla 5/6-compatible commenting extens
 The package installs:
 - `com_r3dcomments` (component)
 - `mod_r3dcomments` (frontend module)
+- `mod_r3dcomments_latest` (latest comments module)
 
-Current release: `6.2.6`.
+Current release: `6.3.0`.
 
 ## Compatibility
 

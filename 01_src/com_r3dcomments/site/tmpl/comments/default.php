@@ -209,7 +209,7 @@ $formatDisplayDate = static function (?string $rawDate) use ($app): string {
                             <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_NAME_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span></label>
                             <?php echo $field->input; ?>
                         <?php elseif ($field->fieldname === 'author_email') : ?>
-                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span></label>
+                            <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span> <small class="r3dcomments-email-note"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_NOTE'), ENT_QUOTES, 'UTF-8'); ?></small></label>
                             <?php echo $field->input; ?>
                         <?php elseif ($field->fieldname === 'comment') : ?>
                             <label id="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>-lbl" for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required">

@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.3.0 (2026-12-04)
+- Added the `mod_r3dcomments_latest` frontend module, modeled on Joomla's Latest Articles module, with configurable count, category, ordering, replies, article link, author, date, excerpt, and date-format display options.
+- Restricted latest-comment output to published, currently available, accessible `com_content` articles and published comments only.
+- Added a translated privacy note next to the guest e-mail label in all ten supported frontend languages: the e-mail address will not be published.
+
 ## 6.2.6 (2026-12-03)
 - Switched frontend CAPTCHA handling to Joomla's standard `type="captcha"` field so the globally selected provider is rendered and validated correctly, including invisible reCAPTCHA v3 and reCAPTCHA v2 providers.
 - Removed provider-specific CAPTCHA response parsing and manual CAPTCHA rendering from the component and module templates.

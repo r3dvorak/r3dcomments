@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_R3DCOMMENTS_LATEST</name>
+    <creationDate>2026-12-04</creationDate>
+    <version>6.3.0</version>
+    <author>Richard Dvorak</author>
+    <authorEmail>dev@r3d.de</authorEmail>
+    <authorUrl>https://extensions.r3d.de</authorUrl>
+    <license>GNU GPL v2 or later</license>
+    <description>MOD_R3DCOMMENTS_LATEST_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Module\R3dcommentsLatest</namespace>
+
+    <files>
+        <filename>index.html</filename>
+        <folder module="mod_r3dcomments_latest">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.mod_r3dcomments_latest.ini</language>
+        <language tag="en-GB">en-GB/en-GB.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="de-DE">de-DE/de-DE.mod_r3dcomments_latest.ini</language>
+        <language tag="de-DE">de-DE/de-DE.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="el-GR">el-GR/el-GR.mod_r3dcomments_latest.ini</language>
+        <language tag="el-GR">el-GR/el-GR.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="it-IT">it-IT/it-IT.mod_r3dcomments_latest.ini</language>
+        <language tag="it-IT">it-IT/it-IT.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.mod_r3dcomments_latest.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="es-ES">es-ES/es-ES.mod_r3dcomments_latest.ini</language>
+        <language tag="es-ES">es-ES/es-ES.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="nl-NL">nl-NL/nl-NL.mod_r3dcomments_latest.ini</language>
+        <language tag="nl-NL">nl-NL/nl-NL.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="pl-PL">pl-PL/pl-PL.mod_r3dcomments_latest.ini</language>
+        <language tag="pl-PL">pl-PL/pl-PL.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="pt-PT">pt-PT/pt-PT.mod_r3dcomments_latest.ini</language>
+        <language tag="pt-PT">pt-PT/pt-PT.mod_r3dcomments_latest.sys.ini</language>
+        <language tag="cs-CZ">cs-CZ/cs-CZ.mod_r3dcomments_latest.ini</language>
+        <language tag="cs-CZ">cs-CZ/cs-CZ.mod_r3dcomments_latest.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="MOD_R3DCOMMENTS_LATEST_FIELDSET_BASIC">
+                <field name="count" type="number" default="5" min="1" max="100" filter="integer" validate="number" label="MOD_R3DCOMMENTS_LATEST_COUNT_LABEL" description="MOD_R3DCOMMENTS_LATEST_COUNT_DESC" />
+                <field name="category_id" type="category" extension="com_content" multiple="true" layout="joomla.form.field.list-fancy-select" filter="intarray" label="MOD_R3DCOMMENTS_LATEST_CATEGORY_LABEL" description="MOD_R3DCOMMENTS_LATEST_CATEGORY_DESC" />
+                <field name="ordering" type="list" default="latest" filter="cmd" label="MOD_R3DCOMMENTS_LATEST_ORDERING_LABEL" description="MOD_R3DCOMMENTS_LATEST_ORDERING_DESC">
+                    <option value="latest">MOD_R3DCOMMENTS_LATEST_ORDERING_LATEST</option>
+                    <option value="oldest">MOD_R3DCOMMENTS_LATEST_ORDERING_OLDEST</option>
+                    <option value="modified">MOD_R3DCOMMENTS_LATEST_ORDERING_MODIFIED</option>
+                    <option value="random">MOD_R3DCOMMENTS_LATEST_ORDERING_RANDOM</option>
+                </field>
+                <field name="include_replies" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_REPLIES_LABEL" description="MOD_R3DCOMMENTS_LATEST_REPLIES_DESC">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+            </fieldset>
+            <fieldset name="display" label="MOD_R3DCOMMENTS_LATEST_FIELDSET_DISPLAY">
+                <field name="show_article" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_ARTICLE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_author" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_AUTHOR_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_date" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_DATE_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="show_excerpt" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_SHOW_EXCERPT_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="excerpt_length" type="number" default="160" min="0" max="1000" filter="integer" validate="number" label="MOD_R3DCOMMENTS_LATEST_EXCERPT_LENGTH_LABEL" description="MOD_R3DCOMMENTS_LATEST_EXCERPT_LENGTH_DESC" />
+                <field name="link_article" type="radio" default="1" filter="boolean" label="MOD_R3DCOMMENTS_LATEST_LINK_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+                <field name="date_format" type="text" default="DATE_FORMAT_LC3" filter="string" label="MOD_R3DCOMMENTS_LATEST_DATE_FORMAT_LABEL" description="MOD_R3DCOMMENTS_LATEST_DATE_FORMAT_DESC" />
+            </fieldset>
+            <fieldset name="advanced" label="JGLOBAL_FIELDSET_ADVANCED">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" description="JFIELD_ALT_MODULE_LAYOUT_DESC" />
+                <field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" rows="3" />
+                <field name="cache" type="list" default="1" label="COM_MODULES_FIELD_CACHING_LABEL" description="COM_MODULES_FIELD_CACHING_DESC"><option value="1">JGLOBAL_USE_GLOBAL</option><option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option></field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
