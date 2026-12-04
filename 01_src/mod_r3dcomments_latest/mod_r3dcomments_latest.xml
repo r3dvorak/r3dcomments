@@ -11,6 +11,7 @@
     <namespace path="src">Joomla\Module\R3dcommentsLatest</namespace>
 
     <files>
+        <filename module="mod_r3dcomments_latest">mod_r3dcomments_latest.php</filename>
         <filename>index.html</filename>
         <folder module="mod_r3dcomments_latest">services</folder>
         <folder>src</folder>
