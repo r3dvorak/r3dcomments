@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented in this file.
 
+## 6.3.1 (2026-12-04)
+- Styled the guest e-mail privacy note as small italic text beside the e-mail label.
+- Added an optional divider between latest comments.
+- Added a configurable H1–H6 title-size dropdown for latest comment article titles, including linked titles.
+
 ## 6.3.0 (2026-12-04)
 - Added the `mod_r3dcomments_latest` frontend module, modeled on Joomla's Latest Articles module, with configurable count, category, ordering, replies, article link, author, date, excerpt, and date-format display options.
 - Restricted latest-comment output to published, currently available, accessible `com_content` articles and published comments only.

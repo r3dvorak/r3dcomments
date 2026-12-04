@@ -7,7 +7,7 @@
     <author>Richard Dvorak</author>
     <authorEmail>dev@r3d.de</authorEmail>
     <authorUrl>https://extensions.r3d.de</authorUrl>
-    <version>6.3.0</version>
+    <version>6.3.1</version>
     <description>R3D Comments is a lightweight Joomla 5/6 component for privacy-friendly user comments with two-level replies and quoting. Available in English (en-GB), German (de-DE), Greek (el-GR), Italian (it-IT), French (fr-FR), Spanish (es-ES), Dutch (nl-NL), Polish (pl-PL), Portuguese (pt-PT), and Czech (cs-CZ).</description>
     <namespace path="src">Joomla\Component\R3dcomments</namespace>
 

@@ -7,7 +7,7 @@ The package installs:
 - `mod_r3dcomments` (frontend module)
 - `mod_r3dcomments_latest` (latest comments module)
 
-Current release: `6.3.0`.
+Current release: `6.3.1`.
 
 ## Compatibility
 

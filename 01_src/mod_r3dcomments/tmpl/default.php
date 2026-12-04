@@ -586,7 +586,7 @@ static $r3dcommentsInlineStylesPrinted = false;
                             <div class="control-group">
                                 <div class="control-label">
                                     <label for="<?php echo htmlspecialchars($field->id, ENT_QUOTES, 'UTF-8'); ?>" class="required">
-                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span> <small class="r3dcomments-email-note"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_NOTE'), ENT_QUOTES, 'UTF-8'); ?></small>
+                                        <?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_LABEL'), ENT_QUOTES, 'UTF-8'); ?><span class="star" aria-hidden="true">&#160;*</span> <small class="r3dcomments-email-note"><em><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_NOTE'), ENT_QUOTES, 'UTF-8'); ?></em></small>
                                     </label>
                                 </div>
                                 <div class="controls">

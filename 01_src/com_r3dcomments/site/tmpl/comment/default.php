@@ -78,7 +78,7 @@ $wa->useScript('keepalive')
 			<div class="control-group">
 				<div class="control-label">
 					<?php echo $this->form->getLabel('author_email'); ?>
-					<small class="r3dcomments-email-note"><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_NOTE'), ENT_QUOTES, 'UTF-8'); ?></small>
+					<small class="r3dcomments-email-note"><em><?php echo htmlspecialchars(Text::_('COM_R3DCOMMENTS_FIELD_AUTHOR_EMAIL_NOTE'), ENT_QUOTES, 'UTF-8'); ?></em></small>
 				</div>
 				<div class="controls">
 					<?php echo $this->form->getInput('author_email'); ?>
